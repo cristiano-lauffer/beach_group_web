@@ -3,12 +3,14 @@ import { api } from './api';
 export interface Reserva {
     oidReserva: number;
     oidUsuario: number;
+    nomeUsuario: string;
     oidQuadra: number;
+    nomeQuadra: string;
     datReserva: string;
     horInicio: number;
     vlrReserva: number;
     indConfirmada: boolean;
-    indPaga: boolean;
+    indPago: boolean;
     vlrMultaCancelamento?: number | null;
 }
 

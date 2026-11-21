@@ -98,13 +98,12 @@ const ReservasTable = ({ onReservaCancelada }: ReservasTableProps) => {
 
                                     {/* Exibe o nome do usuário vindo da API, ou fallback para o ID caso o backend ainda não retorne o nome */}
                                     <td className="bg-white/20 p-1 font-medium">
-                                        {(reserva as any).nomeUsuario || (reserva as any).nome || `ID: ${reserva.oidUsuario}`}
+                                        {reserva.nomeUsuario || `ID: ${reserva.oidUsuario}`}
                                     </td>
 
-                                    <td className="bg-white/20 p-1">
-                                        Quadra #{reserva.oidQuadra}
+                                   <td className="bg-white/20 p-1">
+                                       {reserva.nomeQuadra || `Quadra #${reserva.oidQuadra}`}
                                     </td>
-
                                     <td className="bg-white/20 p-1">
                                         {new Date(reserva.datReserva).toLocaleDateString('pt-BR')}
                                     </td>
