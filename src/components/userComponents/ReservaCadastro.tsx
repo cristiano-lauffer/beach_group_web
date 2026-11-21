@@ -188,6 +188,7 @@ const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProp
                     <InputItem
                         title="Data da Reserva"
                         tipo="date"
+                        min={new Date().toISOString().split("T")[0]}
                         value={data}
                         onChange={(e) => setData(e.target.value)}
                     />
