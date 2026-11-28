@@ -1,5 +1,5 @@
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 type CarouselImagensProps = {
   slides: Array<string>;

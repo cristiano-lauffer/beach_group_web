@@ -3,6 +3,16 @@ import { reservaService, type CriarReservaRequest, type Reserva } from '../../se
 import { quadraService, type Quadra } from '../../services/quadraService';
 import Button from '../../components/Button';
 import InputItem from '../../components/InputItem';
+import { getUsuarioLogado } from '../../services/authService';
+
+// Data de hoje no fuso do navegador, no formato do input date (yyyy-mm-dd).
+// toISOString() usa UTC e, depois das 21h no Brasil, já retornaria o dia seguinte.
+const dataHojeLocal = () => {
+    const hoje = new Date();
+    const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoje.getDate()).padStart(2, '0');
+    return `${hoje.getFullYear()}-${mes}-${dia}`;
+};
 
 type ReservaCadastroProps = {
     usuarioId?: number;
@@ -12,7 +22,7 @@ type ReservaCadastroProps = {
 const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProps) => {
     const [quadras, setQuadras] = useState<Quadra[]>([]);
     const [quadraId, setQuadraId] = useState<number>(0);
-    const [data, setData] = useState<string>(new Date().toISOString().split('T')[0]);
+    const [data, setData] = useState<string>(dataHojeLocal());
     const [horarioSelecionado, setHorarioSelecionado] = useState<number | null>(null);
     const [horariosOcupados, setHorariosOcupados] = useState<number[]>([]);
     const [valorQuadra, setValorQuadra] = useState<number>(0);
@@ -21,56 +31,24 @@ const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProp
     const [erro, setErro] = useState('');
     const [sucesso, setSucesso] = useState('');
 
-    // Horários das 6h às 23h
-    const slotsHorarios = Array.from({ length: 18 }, (_, i) => i + 6);
+    // Horários das 6h às 23h, limitados ao funcionamento da quadra selecionada
+    // (mesma regra da API: início >= abertura e início < fechamento)
+    const quadraSelecionada = quadras.find(q => q.oid === quadraId);
+    const slotsHorarios = Array.from({ length: 18 }, (_, i) => i + 6).filter(hora => {
+        if (!quadraSelecionada) return true;
+        const inicio = quadraSelecionada.horFuncionamentoInicio;
+        const fim = quadraSelecionada.horFuncionamentoFim;
+        if (inicio === fim) return true;
+        if (inicio < fim) return hora >= inicio && hora < fim;
+        return hora >= inicio || hora < fim; // funciona virando a madrugada
+    });
 
-    // Função inteligente que varre o localStorage para encontrar o ID do usuário
-    const obterIdUsuarioReal = (): number => {
-        if (usuarioId && usuarioId !== 0) return usuarioId;
+    // Horários de hoje que já passaram não podem ser reservados
+    const horaJaPassou = (hora: number) =>
+        data === dataHojeLocal() && hora <= new Date().getHours();
 
-        console.log("--- INSPECIONANDO LOCALSTORAGE PARA ACHAR O ID ---");
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            const value = localStorage.getItem(key!);
-            console.log(`Chave: ${key} | Valor: ${value}`);
-        }
-        console.log("-------------------------------------------------");
-
-        // 1. Tenta chaves comuns conhecidas
-        const chavesParaTestar = ['usuarioId', 'idUsuario', 'user_id', 'id', '@BeachGroup:usuario', '@BeachGroup:user'];
-        for (const chave of chavesParaTestar) {
-            const val = localStorage.getItem(chave);
-            if (val) {
-                if (!val.startsWith('{')) {
-                    const num = Number(val);
-                    if (!isNaN(num) && num > 0) return num;
-                } else {
-                    try {
-                        const obj = JSON.parse(val);
-                        const idEncontrado = obj?.oid || obj?.oidUsuario || obj?.id || obj?.usuarioId;
-                        if (idEncontrado) return Number(idEncontrado);
-                    } catch {}
-                }
-            }
-        }
-
-        // 2. Varre todos os objetos JSON salvos no localStorage à procura de um ID
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            const val = localStorage.getItem(key!);
-            if (val && val.startsWith('{')) {
-                try {
-                    const obj = JSON.parse(val);
-                    const idEncontrado = obj?.oid || obj?.oidUsuario || obj?.id || obj?.usuarioId;
-                    if (idEncontrado && !isNaN(Number(idEncontrado))) {
-                        return Number(idEncontrado);
-                    }
-                } catch {}
-            }
-        }
-
-        return 0;
-    };
+    // ID do usuário logado: vem da página ou, se não vier, do localStorage salvo no login
+    const obterIdUsuario = (): number => usuarioId || getUsuarioLogado()?.id || 0;
 
     // Carrega quadras
     useEffect(() => {
@@ -127,7 +105,7 @@ const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProp
             return;
         }
 
-        const idReal = obterIdUsuarioReal();
+        const idReal = obterIdUsuario();
 
         if (!idReal || idReal === 0) {
             setErro('Erro: ID do usuário não identificado. Faça login novamente.');
@@ -143,7 +121,6 @@ const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProp
         };
 
         setCadastrando(true);
-        console.log("Payload enviado:", payload);
 
         try {
             await reservaService.criar(payload);
@@ -188,17 +165,20 @@ const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProp
                     <InputItem
                         title="Data da Reserva"
                         tipo="date"
-                        min={new Date().toISOString().split("T")[0]}
+                        min={dataHojeLocal()}
                         value={data}
                         onChange={(e) => setData(e.target.value)}
                     />
 
                     {/* Seletor Visual de Horários */}
                     <div className="flex flex-col gap-1">
-                        <label className="">Horários Disponíveis (6h às 23h)</label>
+                        <label className="">
+                            Horários Disponíveis
+                            {quadraSelecionada && ` (${quadraSelecionada.horFuncionamentoInicio}h às ${quadraSelecionada.horFuncionamentoFim}h)`}
+                        </label>
                         <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
                             {slotsHorarios.map(hora => {
-                                const isOcupado = horariosOcupados.includes(hora);
+                                const isOcupado = horariosOcupados.includes(hora) || horaJaPassou(hora);
                                 const isSelecionado = horarioSelecionado === hora;
 
                                 return (

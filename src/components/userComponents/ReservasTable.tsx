@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { reservaService } from '../../services/reservaService';
 import type { Reserva } from '../../services/reservaService';
 import { TrashIcon } from '@heroicons/react/24/outline';

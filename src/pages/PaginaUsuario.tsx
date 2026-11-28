@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Logomarca from '../components/Logomarca';
 import { QuadraCadastro } from '../components/userComponents/QuadraCadastro';
 import { QuadrasTable } from '../components/userComponents/QuadrasTable';
@@ -7,24 +7,14 @@ import ReservasTable from '../components/userComponents/ReservasTable';
 import UserCadastro from '../components/userComponents/UserCadastro';
 import UserCard from '../components/userComponents/UserCard';
 import { UsersTable } from '../components/userComponents/UsersTable';
+import { getUsuarioLogado } from '../services/authService';
 
 const PaginaUsuario = () => {
-  const [usuarioId, setUsuarioId] = useState<number>(0);
+  // ID do usuário logado, salvo pela tela de Login
+  const usuarioId = getUsuarioLogado()?.id ?? 0;
 
-  useEffect(() => {
-    const usuarioStorage = localStorage.getItem('@BeachGroup:usuario');
-    
-    if (usuarioStorage) {
-      try {
-        const usuario = JSON.parse(usuarioStorage);
-        if (usuario?.oid) {
-          setUsuarioId(usuario.oid);
-        }
-      } catch (err) {
-        console.error('Erro ao ler usuário do localStorage:', err);
-      }
-    }
-  }, []);
+  // Muda a cada reserva criada para recarregar a tabela de reservas
+  const [versaoReservas, setVersaoReservas] = useState(0);
 
   return (
     <div className="bg-(image:--background-img-limpo) min-h-screen bg-cover bg-center flex flex-col items-center justify-between p-4">
@@ -38,8 +28,8 @@ const PaginaUsuario = () => {
         <QuadrasTable /> {/* tabela com todas as quadras cadastradas */}
         <UserCadastro /> {/* formulario para cadastro de novos usuarios */}
         <QuadraCadastro /> {/* formulario para cadastro de novas quadras */}
-        <ReservaCadastro usuarioId={usuarioId} /> {/* formulario para cadastro de novas reservas, passando o ID do usuario logado como prop */}
-        <ReservasTable /> {/* tabela com todas as reservas cadastradas */}
+        <ReservaCadastro usuarioId={usuarioId} onReservaCriada={() => setVersaoReservas(v => v + 1)} /> {/* formulario para cadastro de novas reservas, passando o ID do usuario logado como prop */}
+        <ReservasTable key={versaoReservas} /> {/* tabela com todas as reservas cadastradas */}
       </main>
 
       <footer>

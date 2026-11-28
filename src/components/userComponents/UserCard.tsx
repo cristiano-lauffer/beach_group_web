@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../../services/api';
+import { api, mensagemDaApi } from '../../services/api';
 import { userService } from '../../services/userService';
 import { authService } from '../../services/authService'
 
@@ -110,7 +110,8 @@ export const UserCard: React.FC = () => {
       // Redireciona para o login
       navigate('/login');
     } catch (err) {
-      alert('Erro ao excluir a conta. Tente novamente.');
+      // 409: a API não deixa excluir usuário com reservas e devolve o motivo
+      alert(mensagemDaApi(err, 409) ?? 'Erro ao excluir a conta. Tente novamente.');
     }
   };
 
