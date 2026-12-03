@@ -82,6 +82,7 @@ export const QuadraCadastro: React.FC = () => {
                     <InputItem
                         title="Valor da Quadra (R$)"
                         tipo="number"
+                        step="0.01"
                         value={vlrQuadra}
                         onChange={(e) => setVlrQuadra(e.target.value)} 
                     />

@@ -36,7 +36,13 @@ export const quadraService = {
     return response.data;
   },
 
-  // Deleta uma quadra por ID 
+  // Atualiza uma quadra existente
+  async atualizar(id: number, dados: CriarQuadraRequest): Promise<Quadra> {
+    const response = await api.put<Quadra>(`/quadras/${id}`, dados);
+    return response.data;
+  },
+
+  // Deleta uma quadra por ID
   async deletar(id: number): Promise<void> {
     await api.delete(`/quadras/${id}`);
   },

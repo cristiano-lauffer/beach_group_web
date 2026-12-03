@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../../services/api';
+import { api, mensagemDaApi } from '../../services/api';
 import { userService } from '../../services/userService';
 
 import { PencilSquareIcon, TrashIcon, DocumentCheckIcon, XCircleIcon } from '@heroicons/react/24/outline';
@@ -98,7 +98,8 @@ export const UsersTable: React.FC = () => {
                 prev.filter((usuario) => usuario.id !== id)
             );
         } catch (err) {
-            alert('Erro ao excluir o usuário.');
+            // 409: a API não deixa excluir usuário com reservas e devolve o motivo
+            alert(mensagemDaApi(err, 409) ?? 'Erro ao excluir o usuário.');
         }
     };
 

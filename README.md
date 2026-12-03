@@ -27,3 +27,33 @@ Escolhemos o *React*, pois alguns dos componentes do grupo tem conhecimento pré
 * Ótimo para utilização de blocos reutilizáveis
 ### Negativas / Riscos (Trade-offs):
 * Mitigação: Utilizaremos Swagger para produtividade e testes em tempo de desenvolvimento
+
+---
+
+## Como rodar o front
+
+Pré-requisitos: Node.js 20.19+ (ou 22.12+) e a API (`beach_group_api`) rodando em `http://localhost:5000`.
+
+```bash
+npm install
+npm run dev
+```
+
+O site abre em http://localhost:5173. Essa porta já está liberada no CORS da API.
+
+Para apontar para outro endereço da API, crie um arquivo `.env` na raiz com:
+
+```
+VITE_API_URL=http://localhost:5000/api
+```
+
+### Telas
+
+| Rota | O que faz |
+|---|---|
+| `/` | Página inicial |
+| `/cadastro` | Cadastro de novo usuário |
+| `/login` | Login. Salva o token JWT e os dados do usuário no localStorage |
+| `/usuario` | Área logada: dados do usuário, usuários, quadras (cadastrar, editar, excluir) e reservas (reservar, listar, cancelar) |
+
+Se o token vencer (8h), qualquer chamada à API retorna 401 e o site volta para o login.
