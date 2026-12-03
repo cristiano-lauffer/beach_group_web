@@ -1,9 +1,9 @@
 import Logomarca from './Logomarca.tsx'
 
-import icone1 from '../assets/icon-instagram.svg'
-import icone2 from '../assets/icon-spotify.svg'
-import icone3 from '../assets/icon-youtube.svg'
-import icone4 from '../assets/icon-strava.svg'
+import icone1 from '../../assets/icon-instagram.svg'
+import icone2 from '../../assets/icon-spotify.svg'
+import icone3 from '../../assets/icon-youtube.svg'
+import icone4 from '../../assets/icon-strava.svg'
 
 import {ChevronRightIcon} from '@heroicons/react/24/outline';
 import { MapPinIcon, ClockIcon, DevicePhoneMobileIcon } from '@heroicons/react/20/solid'

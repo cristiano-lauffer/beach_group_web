@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Logomarca from '../components/Logomarca';
+import Logomarca from '../components/uiComponents/Logomarca';
 import { QuadraCadastro } from '../components/userComponents/QuadraCadastro';
 import { QuadrasTable } from '../components/userComponents/QuadrasTable';
 import ReservaCadastro from '../components/userComponents/ReservaCadastro';

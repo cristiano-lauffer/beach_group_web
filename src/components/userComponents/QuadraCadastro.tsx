@@ -1,5 +1,5 @@
-import Button from '../../components/Button';
-import InputItem from '../../components/InputItem';
+import Button from '../uiComponents/Button';
+import InputItem from '../uiComponents/InputItem';
 
 import React, { useState } from 'react';
 import { quadraService } from '../../services/quadraService';

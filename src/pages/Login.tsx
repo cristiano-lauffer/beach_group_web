@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { authService } from '../services/authService';
 import { useNavigate } from 'react-router-dom';
 
-import Button from '../components/Button'
-import InputItem from '../components/InputItem'
-import Logomarca from '../components/Logomarca'
+import Button from '../components/uiComponents/Button'
+import InputItem from '../components/uiComponents/InputItem'
+import Logomarca from '../components/uiComponents/Logomarca'
 
 
 export const Login: React.FC = () => {

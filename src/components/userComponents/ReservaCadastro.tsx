@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { reservaService, type CriarReservaRequest, type Reserva } from '../../services/reservaService';
 import { quadraService, type Quadra } from '../../services/quadraService';
-import Button from '../../components/Button';
-import InputItem from '../../components/InputItem';
+import Button from '../uiComponents/Button';
+import InputItem from '../uiComponents/InputItem';
 import { getUsuarioLogado } from '../../services/authService';
 
 // Data de hoje no fuso do navegador, no formato do input date (yyyy-mm-dd).

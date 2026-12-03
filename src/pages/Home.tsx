@@ -1,9 +1,9 @@
-import Header from "../components/Header"
-import SecaoCards from "../components/../components/homeComponents/HomeSecaoCards"
-import SecaoCoach from "../components/../components/homeComponents/HomeSecaoCoach"
-import SecaoTexto from "../components/../components/homeComponents/HomeSecaoTexto"
-import Footer from "../components/Footer"
-import HomeSecaoCarouselImagens from "../components/../components/homeComponents/HomeSecaoCarouselImagens"
+import Header from "../components/uiComponents/Header"
+import SecaoCards from "../components/homeComponents/HomeSecaoCards"
+import SecaoCoach from "../components/homeComponents/HomeSecaoCoach"
+import SecaoTexto from "../components/homeComponents/HomeSecaoTexto"
+import Footer from "../components/uiComponents/Footer"
+import HomeSecaoCarouselImagens from "../components/homeComponents/HomeSecaoCarouselImagens"
 
 const Home = () => {
     return (
