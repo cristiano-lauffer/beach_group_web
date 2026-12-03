@@ -71,12 +71,12 @@ const ReservasTable = ({ onReservaCancelada }: ReservasTableProps) => {
         });
 
     return (
-        <div className="flex flex-col justify-center items-center w-fit bg-white/20 p-4 rounded-4xl backdrop-blur-lg shadow-lg gap-6 m-1">
+        <div className="flex flex-col justify-center items-center bg-white/20 p-4 rounded-4xl backdrop-blur-lg shadow-lg gap-6 m-1 ">
             <h1 className="text-l font-semibold">
                 Lista de reservas
             </h1>
 
-            <div className="w-full max-h-[55vh] max-w-[55vw] overflow-auto rounded-2xl text-sm">
+            <div className="w-full max-h-[55vh] max-w-[80vw] md:max-w-[55vw] overflow-auto rounded-2xl text-sm">
                 {erro && (
                     <p className="text-red-600 font-semibold mb-3">
                         {erro}

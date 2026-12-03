@@ -18,7 +18,7 @@ const PaginaUsuario = () => {
         <Logomarca />
       </header>
 
-      <main className='flex flex-wrap'>
+      <main className="flex flex-wrap justify-center gap-4 p-3 sm:p-6 md:p-8 w-full">
         <UserCard /> {/* card com dados do usuario logado */}
         <ReservaCadastro usuarioId={usuarioId} onReservaCriada={() => setVersaoReservas(v => v + 1)} /> {/* formulario para cadastro de novas reservas, passando o ID do usuario logado como prop */}
         <ReservasTableUser key={versaoReservas} /> {/* tabela com todas as reservas cadastradas */}
