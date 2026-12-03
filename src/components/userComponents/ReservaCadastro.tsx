@@ -140,18 +140,18 @@ const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProp
     };
 
     return (
-        <div>
-            <form onSubmit={handleSubmit} className="flex flex-col justify-center items-center bg-white/20 w-100 rounded-4xl backdrop-blur-sm shadow-lg gap-4 m-1 p-4">
+        <div className="flex flex-col justify-center items-center w-100 bg-white/20 py-8 px-2 rounded-4xl backdrop-blur-lg shadow-lg gap-4 m-2">
+            <form onSubmit={handleSubmit} className="w-[90%]">
                 <h1 className="text-l font-semibold">Reservar Quadra</h1>
 
-                <div className="text-sm flex flex-col gap-3 w-full">
+                <div className="text-sm flex flex-col">
                     {/* Seleção de Quadra */}
                     <div className="flex flex-col gap-1">
                         <label className="">Quadra</label>
                         <select
                             value={quadraId}
                             onChange={e => handleQuadraChange(Number(e.target.value))}
-                            className="w-full p-1 bg-white/50 border border-black/10 rounded-full text-sm outline-none focus:ring-2 focus:ring-blue-400"
+                            className="w-full p-2 bg-white/50 border border-black/10 rounded-full text-sm outline-none focus:ring-2 focus:ring-blue-400"
                         >
                             {quadras.map(q => (
                                 <option key={q.oid} value={q.oid}>
@@ -187,13 +187,12 @@ const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProp
                                         type="button"
                                         disabled={isOcupado}
                                         onClick={() => setHorarioSelecionado(hora)}
-                                        className={`py-2 rounded-xl text-xs font-bold transition-all ${
-                                            isOcupado
+                                        className={`py-2 rounded-xl text-xs font-bold transition-all ${isOcupado
                                                 ? 'bg-gray-100/50 text-gray-400 cursor-not-allowed line-through'
                                                 : isSelecionado
-                                                ? 'bg-lime-400 text-gray-950 ring-2 ring-lime-600 scale-105'
-                                                : 'bg-white/40 text-gray-700 border hover:bg-cyan-200 cursor-pointer'
-                                        }`}
+                                                    ? 'bg-lime-400 text-gray-950 ring-2 ring-lime-600 scale-105'
+                                                    : 'bg-white/40 text-gray-700 border hover:bg-cyan-200 cursor-pointer'
+                                            }`}
                                     >
                                         {hora}:00
                                     </button>
@@ -210,10 +209,11 @@ const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProp
                         />
                     </div>
                 </div>
+                {erro && <p style={{ color: 'red' }} className="mt-2 text-sm text-center p-2 rounded-2xl border-2 border-red-700 text-red-700 bg-red-200">{erro}</p>}
+                {sucesso && <p style={{ color: 'green' }} className="mt-2 text-sm text-center p-2 rounded-2xl border-2 border-green-700 text-green-700 bg-green-200">{sucesso}</p>}
             </form>
 
-            {erro && <p style={{ color: 'red' }} className="mt-2 text-sm text-center font-bold">{erro}</p>}
-            {sucesso && <p style={{ color: 'green' }} className="mt-2 text-sm text-center font-bold">{sucesso}</p>}
+
         </div>
     );
 };

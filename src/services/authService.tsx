@@ -10,12 +10,14 @@ export interface LoginResponse {
   nome: string;
   email: string;
   token: string;
+  admin: string;
 }
 
 export interface UsuarioLogado {
   id: number;
   nome: string;
   email: string;
+  admin?: string;
 }
 
 // Lê o usuário salvo no localStorage pela tela de Login (chave '@BeachGroup:user')

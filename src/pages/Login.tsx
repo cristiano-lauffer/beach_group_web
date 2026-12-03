@@ -23,12 +23,20 @@ export const Login: React.FC = () => {
         try {
             const data = await authService.login({ email, senha });
 
-            // Guardar Token e dados do utilizador no localStorage
+            // Guardar Token e dados do usuario no localStorage
             localStorage.setItem('@BeachGroup:token', data.token);
-            localStorage.setItem('@BeachGroup:user', JSON.stringify({ id: data.id, nome: data.nome, email: data.email }));
+            localStorage.setItem('@BeachGroup:user', JSON.stringify({ 
+                id: data.id, 
+                nome: data.nome, 
+                email: data.email,
+                admin: data.admin }));
 
-            // redireciona para a pagina do usuario
-            navigate('/usuario');
+            // redireciona para a pagina do usuario ou admin dependendo do tipo de usuario
+            if (data.admin === 'S') {
+                navigate('/admin');
+            } else {
+                navigate('/usuario');
+            }
         } catch (err: any) {
             if (err.response && err.response.status === 401) {
                 setErro('E-mail ou senha inválidos.');
