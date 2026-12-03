@@ -2,10 +2,10 @@ import { useState } from 'react';
 import Logomarca from '../components/uiComponents/Logomarca';
 import { QuadraCadastro } from '../components/userComponents/QuadraCadastro';
 import { QuadrasTable } from '../components/userComponents/QuadrasTable';
-import ReservaCadastro from '../components/userComponents/ReservaCadastro';
+import ReservaCadastro from '../components/userComponents/ReservaQuadraUser';
 import ReservasTable from '../components/userComponents/ReservasTableAdmin';
 import UserCadastro from '../components/userComponents/UserCadastro';
-import UserCard from '../components/userComponents/CardUser';
+import CardAdmin from '../components/userComponents/CardAdmin';
 import { UsersTable } from '../components/userComponents/UsersTable';
 import { getUsuarioLogado } from '../services/authService';
 
@@ -23,7 +23,7 @@ const PaginaUsuario = () => {
       </header>
 
       <main className='flex flex-wrap'>
-        <UserCard /> {/* card com dados do usuario logado */}
+        <CardAdmin /> {/* card com dados do usuario logado */}
         <UsersTable /> {/* tabela com todos os usuarios cadastrados */}
         <QuadrasTable /> {/* tabela com todas as quadras cadastradas */}
         <UserCadastro /> {/* formulario para cadastro de novos usuarios */}

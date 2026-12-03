@@ -14,12 +14,12 @@ const dataHojeLocal = () => {
     return `${hoje.getFullYear()}-${mes}-${dia}`;
 };
 
-type ReservaCadastroProps = {
+type ReservaQuadraUserProps = {
     usuarioId?: number;
     onReservaCriada?: () => void;
 };
 
-const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProps) => {
+const ReservaQuadraUser = ({ usuarioId = 0, onReservaCriada }: ReservaQuadraUserProps) => {
     const [quadras, setQuadras] = useState<Quadra[]>([]);
     const [quadraId, setQuadraId] = useState<number>(0);
     const [data, setData] = useState<string>(dataHojeLocal());
@@ -218,4 +218,4 @@ const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProp
     );
 };
 
-export default ReservaCadastro;
+export default ReservaQuadraUser;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Logomarca from '../components/uiComponents/Logomarca';
-import ReservaCadastro from '../components/userComponents/ReservaCadastro';
+import ReservaCadastro from '../components/userComponents/ReservaQuadraUser';
 import ReservasTableUser from '../components/userComponents/ReservasTableUser';
 import UserCard from '../components/userComponents/CardUser';
 import { getUsuarioLogado } from '../services/authService';
