@@ -191,7 +191,7 @@ const ReservaCadastro = ({ usuarioId = 0, onReservaCriada }: ReservaCadastroProp
                                                 ? 'bg-gray-100/50 text-gray-400 cursor-not-allowed line-through'
                                                 : isSelecionado
                                                     ? 'bg-lime-400 text-gray-950 ring-2 ring-lime-600 scale-105'
-                                                    : 'bg-white/40 text-gray-700 border hover:bg-cyan-200 cursor-pointer'
+                                                    : 'bg-white/40 text-gray-700 border hover:bg-blue-300 cursor-pointer'
                                             }`}
                                     >
                                         {hora}:00
