@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import Logomarca from '../components/uiComponents/Logomarca';
 import { QuadraCadastro } from '../components/userComponents/QuadraCadastro';
-import ReservaQuadraUser from '../components/userComponents/ReservaQuadraUser';
 import CardAdmin from '../components/userComponents/CardAdmin';
-import { getUsuarioLogado } from '../services/authService';
 import ReservasTable from '../components/userComponents/ReservasTableAdmin';
 import QuadrasTable from '../components/userComponents/QuadrasTable';
 import UserCadastro from '../components/userComponents/UserCadastro';
 import UsersTable from '../components/userComponents/UsersTable';
+import ReservaQuadraAdmin from '../components/userComponents/ReservaQuadraAdmin';
 
 
 type SecaoAtiva =
@@ -20,8 +19,6 @@ type SecaoAtiva =
 
 
 const PaginaAdmin = () => {
-  // ID do usuário logado, salvo pela tela de Login
-  const usuarioId = getUsuarioLogado()?.id ?? 0;
   const [versaoReservas, setVersaoReservas] = useState(0);
 
   // Estado para controlar qual seção está ativa
@@ -50,9 +47,8 @@ const PaginaAdmin = () => {
 
         {/* 4. Renderiza APENAS o card correspondente à seção ativa */}
         {secaoAtiva === 'reserva' && (
-          <ReservaQuadraUser
-            usuarioId={usuarioId}
-            onReservaQuadra={() => setVersaoReservas((v) => v + 1)}
+          <ReservaQuadraAdmin
+            onReservaCriada={() => setVersaoReservas((v) => v + 1)}
           />
         )}
 

@@ -145,7 +145,7 @@ export const CardAdmin: React.FC<CardAdminProps> = ({ onReservarQuadra,
     <div className="flex flex-col justify-center items-center w-100 bg-white/20 p-4 rounded-4xl backdrop-blur-lg shadow-lg gap-4 m-2">
       {/* secao dados */}
       {!usuarioEditando && (
-        <h1 className="text-l font-semibold">Dados do usuário</h1>
+        <h1 className="text-l font-semibold">Dados do administrador</h1>
       )}
 
       {/* secao dados */}
