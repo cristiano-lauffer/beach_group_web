@@ -1,12 +1,8 @@
 import { useState } from 'react';
-import Logomarca from '../components/Logomarca';
-import { QuadraCadastro } from '../components/userComponents/QuadraCadastro';
-import { QuadrasTable } from '../components/userComponents/QuadrasTable';
-import ReservaCadastro from '../components/userComponents/ReservaCadastro';
-import ReservasTable from '../components/userComponents/ReservasTable';
-import UserCadastro from '../components/userComponents/UserCadastro';
-import UserCard from '../components/userComponents/UserCard';
-import { UsersTable } from '../components/userComponents/UsersTable';
+import Logomarca from '../components/uiComponents/Logomarca';
+import ReservaQuadraUser from '../components/userComponents/ReservaQuadraUser';
+import ReservasTableUser from '../components/userComponents/ReservasTableUser';
+import UserCard from '../components/userComponents/CardUser';
 import { getUsuarioLogado } from '../services/authService';
 
 const PaginaUsuario = () => {
@@ -22,14 +18,10 @@ const PaginaUsuario = () => {
         <Logomarca />
       </header>
 
-      <main className='flex flex-wrap'>
+      <main className="flex flex-wrap justify-center gap-4 p-3 sm:p-6 md:p-8 w-full">
         <UserCard /> {/* card com dados do usuario logado */}
-        <UsersTable /> {/* tabela com todos os usuarios cadastrados */}
-        <QuadrasTable /> {/* tabela com todas as quadras cadastradas */}
-        <UserCadastro /> {/* formulario para cadastro de novos usuarios */}
-        <QuadraCadastro /> {/* formulario para cadastro de novas quadras */}
-        <ReservaCadastro usuarioId={usuarioId} onReservaCriada={() => setVersaoReservas(v => v + 1)} /> {/* formulario para cadastro de novas reservas, passando o ID do usuario logado como prop */}
-        <ReservasTable key={versaoReservas} /> {/* tabela com todas as reservas cadastradas */}
+        <ReservaQuadraUser usuarioId={usuarioId} onReservaCriada={() => setVersaoReservas(v => v + 1)} /> {/* formulario para cadastro de novas reservas, passando o ID do usuario logado como prop */}
+        <ReservasTableUser key={versaoReservas} /> {/* tabela com todas as reservas cadastradas */}
       </main>
 
       <footer>

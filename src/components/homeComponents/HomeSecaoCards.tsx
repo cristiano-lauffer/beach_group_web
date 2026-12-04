@@ -1,4 +1,4 @@
-import Card from '../Card'
+import Card from '../uiComponents/Card'
 
 import imagem0 from '../../assets/foto3.jpg';
 import imagem1 from '../../assets/foto7.jpg';

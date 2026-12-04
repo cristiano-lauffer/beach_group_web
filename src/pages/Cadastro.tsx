@@ -1,6 +1,6 @@
-import Button from '../components/Button'
-import InputItem from '../components/InputItem'
-import Logomarca from '../components/Logomarca'
+import Button from '../components/uiComponents/Button'
+import InputItem from '../components/uiComponents/InputItem'
+import Logomarca from '../components/uiComponents/Logomarca'
 
 import React, { useState } from 'react';
 import { userService } from '../services/userService';

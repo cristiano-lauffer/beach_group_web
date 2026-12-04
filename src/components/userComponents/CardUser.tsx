@@ -7,7 +7,7 @@ import { authService } from '../../services/authService'
 
 import { PencilSquareIcon, TrashIcon, ArrowRightStartOnRectangleIcon, DocumentCheckIcon, XCircleIcon } from '@heroicons/react/24/outline';
 
-import InputItem from '../InputItem';
+import InputItem from '../uiComponents/InputItem';
 
 interface Usuario {
   id: number;
@@ -53,18 +53,20 @@ export const UserCard: React.FC = () => {
     setSenhaEdit('');
   };
 
+  const [erroEdit, setErroEdit] = useState('');
+
   // Função para salvar a alteração
   const handleSalvarEdicao = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!usuarioEditando) return;
-
     setSalvando(true);
+    setErroEdit('');
+
     try {
       const payload: { nome: string; email: string; senha?: string } = {
         nome: nomeEdit,
         email: emailEdit,
       };
-
       if (senhaEdit.trim() !== '') {
         payload.senha = senhaEdit;
       }
@@ -76,14 +78,17 @@ export const UserCard: React.FC = () => {
         nome: nomeEdit,
         email: emailEdit,
       };
-
       setUsuario(usuarioAtualizado);
-      //Atualiza o localStorage com os novos dados
       localStorage.setItem('@BeachGroup:user', JSON.stringify(usuarioAtualizado));
+
       window.location.reload();
       setUsuarioEditando(null);
-    } catch (err) {
-      alert('Erro ao atualizar o usuário.');
+    } catch (err: any) {
+      if (err.response && err.response.data) {
+        setErroEdit(typeof err.response.data === 'string' ? err.response.data : 'E-mail já cadastrado.');
+      } else {
+        setErroEdit('Erro ao atualizar o usuário. Tente novamente.');
+      }
     } finally {
       setSalvando(false);
     }
@@ -144,15 +149,15 @@ export const UserCard: React.FC = () => {
 
       {!usuarioEditando && (
         <div className="flex">
-          <button type='button' className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-white/50 pl-1'
+          <button type='button' className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-green-200 pl-1'
             onClick={() => handleAbrirEdicao(usuario)}
           >
             <PencilSquareIcon className="block h-5 w-5" aria-hidden="true" /> <p className="text-xs py-0.5 px-1">Editar</p>
           </button>
-          <button type='button' onClick={handleDeletarUsuario} className='rounded-full p-0.75 cursor-pointer flex bg-white/30 hover:bg-white/50 ml-1'>
+          <button type='button' onClick={handleDeletarUsuario} className='rounded-full p-0.75 cursor-pointer flex bg-white/30  hover:bg-red-200 ml-1'>
             <TrashIcon className="block h-5 w-5" aria-hidden="true" /> <p className="text-xs py-0.5 px-1">Excluir</p>
           </button>
-          <button type='button' onClick={handleLogout} className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-white/50 ml-1'>
+          <button type='button' onClick={handleLogout} className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-yellow-200 ml-1'>
             <ArrowRightStartOnRectangleIcon className="block h-5 w-5" aria-hidden="true" /> <p className="text-xs py-0.5 px-1">Sair</p>
           </button>
         </div>
@@ -192,14 +197,16 @@ export const UserCard: React.FC = () => {
 
             <div className="flex gap-2 mt-4">
 
-              <button type='submit' className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-white/50 pl-1'>
+              <button type='submit' className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-green-200 pl-1'>
                 <DocumentCheckIcon className="block h-5 w-5" aria-hidden="true" /> <p className="text-xs py-0.5 px-1">{salvando ? "Salvando..." : "Salvar"}</p>
               </button>
-              <button type='button' onClick={() => setUsuarioEditando(null)} className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-white/50 pl-1'>
+
+              <button type='button' onClick={() => setUsuarioEditando(null)} className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-red-200 pl-1'>
                 <XCircleIcon className="block h-5 w-5" aria-hidden="true" /> <p className="text-xs py-0.5 px-1">Cancelar</p>
               </button>
 
             </div>
+            {erroEdit && <p className="mt-2 text-sm text-center p-2 rounded-2xl border-2 border-red-700 text-red-700 bg-red-200">{erroEdit}</p>}
           </form>
         </div>
       )}

@@ -1,4 +1,4 @@
-import CardCoach from '../CardCoach'
+import CardCoach from '../uiComponents/CardCoach'
 
 import imagem0 from '../../assets/coach1.jpg';
 import imagem1 from '../../assets/coach2.jpg';

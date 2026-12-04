@@ -1,5 +1,5 @@
-import Button from '../../components/Button';
-import InputItem from '../../components/InputItem';
+import Button from '../uiComponents/Button';
+import InputItem from '../uiComponents/InputItem';
 
 import React, { useState } from 'react';
 import { quadraService } from '../../services/quadraService';
@@ -53,9 +53,9 @@ export const QuadraCadastro: React.FC = () => {
     };
 
     return (
-        <div>
+        <div  className="flex flex-col justify-center items-center w-100 bg-white/20 p-4 rounded-4xl backdrop-blur-lg shadow-lg gap-4 m-2">
             {/* Card de Cadastro de Quadra */}
-            <form onSubmit={handleSubmit} className='flex flex-col justify-center items-center bg-white/20 w-100 rounded-4xl backdrop-blur-sm shadow-lg gap-4 m-1 p-4'>
+            <form onSubmit={handleSubmit} className='flex flex-col justify-center items-center gap-4 m-1 p-4'>
                 <h1 className="text-l font-semibold">Cadastrar quadra</h1>
                 <div className='text-sm flex flex-col gap-3'>
                     <InputItem

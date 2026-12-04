@@ -1,4 +1,4 @@
-import CarouselImagens from '../CarouselImagens.tsx'
+import CarouselImagens from '../uiComponents/CarouselImagens.tsx'
 import imagem0 from '../../assets/slide-img-0.jpg';
 import imagem1 from '../../assets/slide-img-1.jpg';
 import imagem2 from '../../assets/slide-img-2.jpg';

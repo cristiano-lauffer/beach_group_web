@@ -5,7 +5,7 @@ import { userService } from '../../services/userService';
 
 import { PencilSquareIcon, TrashIcon, DocumentCheckIcon, XCircleIcon } from '@heroicons/react/24/outline';
 
-import InputItem from '../InputItem';
+import InputItem from '../uiComponents/InputItem';
 
 interface Usuario {
     id: number;

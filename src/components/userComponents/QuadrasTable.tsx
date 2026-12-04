@@ -6,7 +6,7 @@ import { quadraService } from '../../services/quadraService';
 
 import { TrashIcon, PencilSquareIcon, DocumentCheckIcon, XCircleIcon } from '@heroicons/react/24/outline';
 
-import InputItem from '../InputItem';
+import InputItem from '../uiComponents/InputItem';
 
 interface Quadra {
     oid: number;
