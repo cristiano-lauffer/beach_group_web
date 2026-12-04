@@ -16,10 +16,10 @@ const dataHojeLocal = () => {
 
 type ReservaQuadraUserProps = {
     usuarioId?: number;
-    onReservaCriada?: () => void;
+    onReservaQuadra?: () => void;
 };
 
-const ReservaQuadraUser = ({ usuarioId = 0, onReservaCriada }: ReservaQuadraUserProps) => {
+const ReservaQuadraUser = ({ usuarioId = 0, onReservaQuadra }: ReservaQuadraUserProps) => {
     const [quadras, setQuadras] = useState<Quadra[]>([]);
     const [quadraId, setQuadraId] = useState<number>(0);
     const [data, setData] = useState<string>(dataHojeLocal());
@@ -128,8 +128,8 @@ const ReservaQuadraUser = ({ usuarioId = 0, onReservaCriada }: ReservaQuadraUser
             setHorariosOcupados(prev => [...prev, horarioSelecionado]);
             setHorarioSelecionado(null);
 
-            if (onReservaCriada) {
-                onReservaCriada();
+            if (onReservaQuadra) {
+                onReservaQuadra();
             }
         } catch (err: any) {
             const erroMsg = err?.response?.data || 'Erro ao realizar a reserva.';

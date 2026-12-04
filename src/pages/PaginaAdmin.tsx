@@ -1,20 +1,36 @@
 import { useState } from 'react';
 import Logomarca from '../components/uiComponents/Logomarca';
 import { QuadraCadastro } from '../components/userComponents/QuadraCadastro';
-import { QuadrasTable } from '../components/userComponents/QuadrasTable';
-import ReservaCadastro from '../components/userComponents/ReservaQuadraUser';
-import ReservasTable from '../components/userComponents/ReservasTableAdmin';
-import UserCadastro from '../components/userComponents/UserCadastro';
+import ReservaQuadraUser from '../components/userComponents/ReservaQuadraUser';
 import CardAdmin from '../components/userComponents/CardAdmin';
-import { UsersTable } from '../components/userComponents/UsersTable';
 import { getUsuarioLogado } from '../services/authService';
+import ReservasTable from '../components/userComponents/ReservasTableAdmin';
+import QuadrasTable from '../components/userComponents/QuadrasTable';
+import UserCadastro from '../components/userComponents/UserCadastro';
+import UsersTable from '../components/userComponents/UsersTable';
 
-const PaginaUsuario = () => {
+
+type SecaoAtiva =
+  | 'reserva'
+  | 'cadastroQuadra'
+  | 'listaQuadras'
+  | 'listaUsuarios'
+  | 'cadastroUsuario'
+  | null;
+
+
+const PaginaAdmin = () => {
   // ID do usuário logado, salvo pela tela de Login
   const usuarioId = getUsuarioLogado()?.id ?? 0;
-
-  // Muda a cada reserva criada para recarregar a tabela de reservas
   const [versaoReservas, setVersaoReservas] = useState(0);
+
+  // Estado para controlar qual seção está ativa
+  const [secaoAtiva, setSecaoAtiva] = useState<SecaoAtiva>(null);
+
+  const toggleSecao = (secao: SecaoAtiva) => {
+    setSecaoAtiva((prev) => (prev === secao ? null : secao));
+  };
+
 
   return (
     <div className="bg-(image:--background-img-limpo) min-h-screen bg-cover bg-center flex flex-col items-center justify-between p-4">
@@ -23,13 +39,33 @@ const PaginaUsuario = () => {
       </header>
 
       <main className='flex flex-wrap'>
-        <CardAdmin /> {/* card com dados do usuario logado */}
-        <UsersTable /> {/* tabela com todos os usuarios cadastrados */}
-        <QuadrasTable /> {/* tabela com todas as quadras cadastradas */}
-        <UserCadastro /> {/* formulario para cadastro de novos usuarios */}
-        <QuadraCadastro /> {/* formulario para cadastro de novas quadras */}
-        <ReservaCadastro usuarioId={usuarioId} onReservaCriada={() => setVersaoReservas(v => v + 1)} /> {/* formulario para cadastro de novas reservas, passando o ID do usuario logado como prop */}
-        <ReservasTable key={versaoReservas} /> {/* tabela com todas as reservas cadastradas */}
+        {/* Card do Administrador */}
+        <CardAdmin
+          onReservarQuadra={() => toggleSecao('reserva')}
+          onCadastrarQuadra={() => toggleSecao('cadastroQuadra')}
+          onListaQuadras={() => toggleSecao('listaQuadras')}
+          onListaUsuarios={() => toggleSecao('listaUsuarios')}
+          onCadastrarUsuario={() => toggleSecao('cadastroUsuario')}
+        />
+
+        {/* 4. Renderiza APENAS o card correspondente à seção ativa */}
+        {secaoAtiva === 'reserva' && (
+          <ReservaQuadraUser
+            usuarioId={usuarioId}
+            onReservaQuadra={() => setVersaoReservas((v) => v + 1)}
+          />
+        )}
+
+        {secaoAtiva === 'cadastroQuadra' && <QuadraCadastro />}
+
+        {secaoAtiva === 'listaQuadras' && <QuadrasTable />}
+
+        {secaoAtiva === 'listaUsuarios' && <UsersTable />}
+
+        {secaoAtiva === 'cadastroUsuario' && <UserCadastro />}
+
+        {/* Tabela de Reservas */}
+        <ReservasTable key={versaoReservas} />
       </main>
 
       <footer>
@@ -39,4 +75,4 @@ const PaginaUsuario = () => {
   );
 };
 
-export default PaginaUsuario;
+export default PaginaAdmin;

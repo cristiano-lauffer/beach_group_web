@@ -4,8 +4,12 @@ import { api, mensagemDaApi } from '../../services/api';
 import { userService } from '../../services/userService';
 import { authService } from '../../services/authService'
 
-
 import { PencilSquareIcon, TrashIcon, ArrowRightStartOnRectangleIcon, DocumentCheckIcon, XCircleIcon } from '@heroicons/react/24/outline';
+import reservaQuadra from '../../assets/reserva-quadra.png'
+import cadastraQuadra from '../../assets/cadastra-quadra.png'
+import listaQuadras from '../../assets/lista-quadras.png'
+import listaUsuarios from '../../assets/lista-usuarios.png'
+import cadastrarUsuario from '../../assets/cadastra-usuario.png'
 
 import InputItem from '../uiComponents/InputItem';
 
@@ -15,7 +19,19 @@ interface Usuario {
   email: string;
 }
 
-export const UserCard: React.FC = () => {
+interface CardAdminProps {
+  onReservarQuadra?: () => void;
+  onCadastrarQuadra?: () => void;
+  onListaQuadras?: () => void;
+  onListaUsuarios?: () => void;
+  onCadastrarUsuario?: () => void;
+
+}
+
+
+export const CardAdmin: React.FC<CardAdminProps> = ({ onReservarQuadra,
+  onCadastrarQuadra, onListaQuadras, onListaUsuarios, onCadastrarUsuario
+ }) => {
   const navigate = useNavigate();
   const [usuario, setUsuario] = useState<Usuario | null>(null);
 
@@ -53,18 +69,20 @@ export const UserCard: React.FC = () => {
     setSenhaEdit('');
   };
 
+  const [erroEdit, setErroEdit] = useState('');
+
   // Função para salvar a alteração
   const handleSalvarEdicao = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!usuarioEditando) return;
-
     setSalvando(true);
+    setErroEdit('');
+
     try {
       const payload: { nome: string; email: string; senha?: string } = {
         nome: nomeEdit,
         email: emailEdit,
       };
-
       if (senhaEdit.trim() !== '') {
         payload.senha = senhaEdit;
       }
@@ -76,14 +94,17 @@ export const UserCard: React.FC = () => {
         nome: nomeEdit,
         email: emailEdit,
       };
-
       setUsuario(usuarioAtualizado);
-      //Atualiza o localStorage com os novos dados
       localStorage.setItem('@BeachGroup:user', JSON.stringify(usuarioAtualizado));
+
       window.location.reload();
       setUsuarioEditando(null);
-    } catch (err) {
-      alert('Erro ao atualizar o usuário.');
+    } catch (err: any) {
+      if (err.response && err.response.data) {
+        setErroEdit(typeof err.response.data === 'string' ? err.response.data : 'E-mail já cadastrado.');
+      } else {
+        setErroEdit('Erro ao atualizar o usuário. Tente novamente.');
+      }
     } finally {
       setSalvando(false);
     }
@@ -144,15 +165,15 @@ export const UserCard: React.FC = () => {
 
       {!usuarioEditando && (
         <div className="flex">
-          <button type='button' className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-white/50 pl-1'
+          <button type='button' className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-green-200 pl-1'
             onClick={() => handleAbrirEdicao(usuario)}
           >
             <PencilSquareIcon className="block h-5 w-5" aria-hidden="true" /> <p className="text-xs py-0.5 px-1">Editar</p>
           </button>
-          <button type='button' onClick={handleDeletarUsuario} className='rounded-full p-0.75 cursor-pointer flex bg-white/30 hover:bg-white/50 ml-1'>
+          <button type='button' onClick={handleDeletarUsuario} className='rounded-full p-0.75 cursor-pointer flex bg-white/30  hover:bg-red-200 ml-1'>
             <TrashIcon className="block h-5 w-5" aria-hidden="true" /> <p className="text-xs py-0.5 px-1">Excluir</p>
           </button>
-          <button type='button' onClick={handleLogout} className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-white/50 ml-1'>
+          <button type='button' onClick={handleLogout} className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-yellow-200 ml-1'>
             <ArrowRightStartOnRectangleIcon className="block h-5 w-5" aria-hidden="true" /> <p className="text-xs py-0.5 px-1">Sair</p>
           </button>
         </div>
@@ -192,19 +213,117 @@ export const UserCard: React.FC = () => {
 
             <div className="flex gap-2 mt-4">
 
-              <button type='submit' className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-white/50 pl-1'>
+              <button type='submit' className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-green-200 pl-1'>
                 <DocumentCheckIcon className="block h-5 w-5" aria-hidden="true" /> <p className="text-xs py-0.5 px-1">{salvando ? "Salvando..." : "Salvar"}</p>
               </button>
-              <button type='button' onClick={() => setUsuarioEditando(null)} className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-white/50 pl-1'>
+
+              <button type='button' onClick={() => setUsuarioEditando(null)} className='rounded-full flex p-0.75 cursor-pointer bg-white/30 hover:bg-red-200 pl-1'>
                 <XCircleIcon className="block h-5 w-5" aria-hidden="true" /> <p className="text-xs py-0.5 px-1">Cancelar</p>
               </button>
 
             </div>
+            {erroEdit && <p className="mt-2 text-sm text-center p-2 rounded-2xl border-2 border-red-700 text-red-700 bg-red-200">{erroEdit}</p>}
           </form>
         </div>
       )}
+
+      {/* SEÇÃO BOTOES PAINEL */}
+      <div className="w-full flex flex-col items-center gap-4">
+        <h1 className="text-l font-semibold mt-8">Painel de Controle</h1>
+        <div className="flex flex-wrap justify-center items-center gap-4 w-full bg-white/50 p-5 rounded-2xl not-open:text-sm">
+          
+          {/* RESERVAR QUADRA */}
+          <div className="flex flex-col items-center gap-1">
+            <button
+              type="button"
+              aria-label="Reservar quadra"
+              className="rounded-full flex p-0.75 cursor-pointer bg-lime-400 hover:bg-lime-600"
+              onClick={onReservarQuadra}
+            >
+              <img
+                src={reservaQuadra}
+                alt=""
+                className="h-20 w-20 object-contain p-3"
+              />
+            </button>
+            <span className="text-xs font-medium">Reservar quadra</span>
+          </div>
+
+          {/* CADASTRAR QUADRA */}
+          <div className="flex flex-col items-center gap-1">
+            <button
+              type="button"
+              aria-label="Cadastrar quadra"
+              className="rounded-full flex p-0.75 cursor-pointer bg-blue-400 hover:bg-blue-500"
+              onClick={onCadastrarQuadra}
+            >
+              <img
+                src={cadastraQuadra}
+                alt=""
+                className="h-20 w-20 object-contain p-3"
+              />
+            </button>
+            <span className="text-xs font-medium">Cadastrar quadra</span>
+          </div>
+
+          {/* LISTAr QUADRA */}
+          <div className="flex flex-col items-center gap-1">
+            <button
+              type="button"
+              aria-label="Listar quadras"
+              className="rounded-full flex p-0.75 cursor-pointer bg-lime-400 hover:bg-lime-500"
+              onClick={onListaQuadras}
+            >
+              <img
+                src={listaQuadras}
+                alt=""
+                className="h-20 w-20 object-contain p-4"
+              />
+            </button>
+            <span className="text-xs font-medium">Listar quadras</span>
+          </div>
+
+          {/* CADASTRAR USUÁRIO */}
+          <div className="flex flex-col items-center gap-1">
+            <button
+              type="button"
+              aria-label="Cadastrar usuário"
+              className="rounded-full flex p-0.75 cursor-pointer bg-blue-400 hover:bg-blue-500"
+              onClick={onCadastrarUsuario}
+            >
+              <img
+                src={cadastrarUsuario}
+                alt=""
+                className="h-20 w-20 object-contain p-3"
+              />
+            </button>
+            <span className="text-xs font-medium">Cadastrar usuário</span>
+          </div>
+
+          {/* LISTAR USUÁRIOS */}
+          <div className="flex flex-col items-center gap-1">
+            <button
+              type="button"
+              aria-label="Listar usuários"
+              className="rounded-full flex p-0.75 cursor-pointer bg-lime-400 hover:bg-lime-500"
+              onClick={onListaUsuarios}
+            >
+              <img
+                src={listaUsuarios}
+                alt=""
+                className="h-20 w-20 object-contain p-4"
+              />
+            </button>
+            <span className="text-xs font-medium">Listar usuários</span>
+          </div>
+
+
+        </div>
+      </div>
+
+      
     </div>
   );
 };
 
-export default UserCard;
+export default CardAdmin;
